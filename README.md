@@ -45,3 +45,12 @@ public/        favicon and public files
 ## Theming
 
 Colors are defined as CSS variables in `src/index.css` and mapped to Tailwind classes such as `bg-primary` and `text-muted`.
+
+
+## Branch workflow
+
+- `main` is production and only changes through pull requests from `dev`.
+- `dev` is the integration branch where finished work is combined.
+- `feature/*`, `fix/*`, `docs/*` and `chore/*` branches hold the work and are merged into `dev` through pull requests.
+
+Commit messages follow Conventional Commits, for example `feat: add job card` or `fix: correct navbar spacing`.
