@@ -1,16 +1,24 @@
-import Header from '../components/Header';
-import Main from '../components/Main';
-import Footer from '../components/Footer';
-
+import Hero from '../components/Hero';
+import Features from "../components/Features"
+import About from "../components/About"
+import Contact from "../components/Contact"
 
 const Home = () => {
     return (
-        <div className='flex flex-col min-h-screen bg-background'>
-            <Header />
-            <Main />
-            <Footer />
+        <div>
+            <Hero />
+            <section id="features" className='min-h-screen'>
+                <Features />
+            </section>
+            <section id="about" className='min-h-screen'>
+                <About />
+            </section>
+            <section id="contact" className='min-h-screen'>
+                <Contact />
+            </section>
         </div>
     )
 }
 
 export default Home;
+
