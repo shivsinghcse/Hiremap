@@ -31,7 +31,7 @@ const navLinks = [
 const Header = () => {
 
     return (
-        <header className="fixed top-0 w-full bg-background">
+        <header className="sticky top-0  bg-background z-50">
             <nav className="flex justify-around items-center shadow-lg py-4">
                 <div>
                     <Link to="/" className="text-2xl font-bold text-primary">Hiremap</Link>
