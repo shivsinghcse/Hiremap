@@ -6,7 +6,7 @@ const ComingSoon = () => {
     const title = pathname.slice(1).replaceAll('/', ' ');
 
     return (
-        <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-16 text-center border">
+        <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
             {/* faint map grid, fading out toward the edges */}
             <div
                 aria-hidden="true"
