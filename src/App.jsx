@@ -4,6 +4,7 @@ import Layout from "./components/Layout"
 import NotFound from "./pages/NotFound";
 import Companies from "./pages/Companies";
 import ComingSoon from "./pages/ComingSoon";
+import CompanyDetails from "./pages/CompanyDetails";
 
 const App = () => {
   return (
@@ -11,11 +12,11 @@ const App = () => {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="/companies" element={<Companies />} />
+        <Route path="/companies/:slug" element={<CompanyDetails />} />
         <Route path="/login" element={<ComingSoon />} />
         <Route path="/signup" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
       </Route>
-     
     </Routes>
     
   )
