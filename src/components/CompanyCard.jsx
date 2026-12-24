@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 const CompanyCard = ({metadata}) => {
     const {small_logo_thumb_url, name, industry, stage, regions, one_liner, slug} = metadata;
-    // console.log(small_logo_thumb_url)
+    
     return (
         <Link to={`/companies/${slug}`} className="w-60 border border-border rounded shadow-lg">
                 <div>
