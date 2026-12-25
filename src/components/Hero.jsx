@@ -15,12 +15,12 @@ const Hero = () => {
         }}
       />
 
-      <div className="relative z-10 flex flex-col items-center pointer-events-none">
-        <div className=" border border-border px-6 py-2 shadow-md md:shadow-lg rounded-full bg-background flex justify-center items-center gap-2 md:mb-6 mb-12 md:mb-16 mt-4 md:mt-8 ">
-          <div className="md:w-3 w-2 md:h-3 h-2 rounded-full bg-primary"></div>
-          <h1 className="font-semibold text-xs">5000+ Companies</h1>
+      <div className="relative z-10 flex flex-col items-center">
+        <div className=" border border-border px-6 py-2 md:py-4 shadow-md md:shadow-lg rounded-full bg-background flex justify-center items-center gap-2 md:mb-6 mb-12 md:mb-16 mt-4 md:mt-8 ">
+          <div className="md:w-4 w-2 md:h-4 h-2 rounded-full bg-info"></div>
+          <h1 className="font-semibold text-xs md:text-lg">5000+ Companies</h1>
           <div className="w-2 h-2 rounded-full bg-gray-600 "></div>
-          <p className="text-xs">Curated & Updated Weekly</p>
+          <p className="text-xs md:text-lg">Curated & Updated Weekly</p>
         </div>
 
         <div className=" flex flex-col items-center justify-center gap-2 mb-2 md:mb-4">
