@@ -13,6 +13,10 @@ const App = () => {
         <Route index element={<Home />} />
         <Route path="/companies" element={<Companies />} />
         <Route path="/companies/:slug" element={<CompanyDetails />} />
+        <Route path="/application-tracker" element={<ComingSoon />} />
+        <Route path="/tools" element={<ComingSoon />} />
+        <Route path="/add-to-favourite" element={<ComingSoon />} />
+        <Route path="/resume-reviewer" element={<ComingSoon />} />
         <Route path="/login" element={<ComingSoon />} />
         <Route path="/signup" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />

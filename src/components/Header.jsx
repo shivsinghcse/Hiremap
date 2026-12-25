@@ -1,60 +1,160 @@
-import { Link } from "react-router"
+import { Link } from "react-router";
+import { Heart, Menu } from "lucide-react";
+import { useState } from "react";
 const navLinks = [
-    {
-        id: 101,
-        label: 'Home',
-        path: '/'
-    },
-    {
-        id: 102,
-        label: 'Features',
-        path: '/#features'
-    },
-    {
-        id: 103,
-        label: 'Companies',
-        path: '/companies'
-    },
-    {
-        id: 104,
-        label: 'About',
-        path: '/#about'
-
-    },
-    {
-        id: 105,
-        label: 'Contact',
-        path: '/#contact'
-    },
-]
+  {
+    id: 101,
+    label: "Companies",
+    path: "/companies",
+  },
+  {
+    id: 102,
+    label: "Tools",
+    path: "/tools",
+  },
+//   {
+//     id: 102,
+//     label: "Application Tracker",
+//     path: "/application-tracker",
+//   },
+//   {
+//     id: 103,
+//     label: "AI Resume Reviewer",
+//     path: "/resume-reviewer",
+//   },
+  {
+    id: 104,
+    label: "Features",
+    path: "/#features",
+  },
+  {
+    id: 105,
+    label: "About",
+    path: "/#about",
+  },
+  {
+    id: 106,
+    label: "Contact",
+    path: "/#contact",
+  },
+];
 
 const Header = () => {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-    return (
-        <header className="sticky top-0  bg-background z-50">
-            <nav className="flex justify-around items-center shadow-lg py-4">
+  return (
+    <header className="sticky top-0  bg-background z-50">
+
+        <nav className="hidden lg:flex justify-around items-center shadow-lg py-4">
+            <div>
+                <Link
+                    to="/"
+                    className="text-2xl md:text-4xl font-semibold md:font-bold text-primary text-shadow-md"
+                >
+                    Hiremap
+                </Link>
+            </div>
+
+            <ul className="flex items-center gap-2 md:gap-4">
+                {
+                    navLinks.map(({ id, label, path }) => {
+                        return (
+                            <li key={id}>
+                                <Link
+                                    to={path}
+                                    className="text-lg text-text px-4 font-medium hover:text-primary transition"
+                                >
+                                    {label}
+                                </Link>
+                            </li>
+                        );
+                    })
+                }
+            </ul>
+
+            <div className="flex items-center justify-center gap-6">
+                <Link to="/add-to-favourite" className="text-primary transition active:scale-95">
+                    <Heart />
+                </Link>
+                <Link
+                    to="/login"
+                    className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary transition active:scale-95"
+                >
+                    Login
+                </Link>
+                <Link
+                    to="/signup"
+                    className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary transition active:scale-95"
+                >
+                    Get Started Free
+                </Link>
+            </div>
+        </nav>
+
+            
+            
+            <nav className="lg:hidden flex justify-between px-4 items-center shadow-lg py-3">
                 <div>
-                    <Link to="/" className="text-2xl font-bold text-primary">Hiremap</Link>
+                    <Link
+                        to="/"
+                        className="text-2xl md:text-4xl font-semibold md:font-bold text-primary text-shadow-md"
+                        >
+                        Hiremap
+                    </Link>
                 </div>
-                <ul className="flex items-center gap-2">
+
+                <button
+                onClick={() => setIsDrawerOpen(!isDrawerOpen)}
+                className="border-2 border-primary rounded-md p-2 active:scale-95 transition"
+                >
+                <Menu />
+                </button>
+            </nav>
+
+            <div className={`lg:hidden bg-background w-full h-[92vh] pb-16 p-6 fixed top-18 right-0 flex flex-col justify-between transition-transform duration-300 ${isDrawerOpen ? 'translate-x-0' : 'translate-x-full'} `}>
+                <ul className="flex flex-col justify-center items-start gap-2 md:gap-4">
                     {
-                        navLinks.map(({id, label, path}) => {
+                        navLinks.map(({ id, label, path }) => {
                             return (
-                                <li key={id}>
-                                    <Link to={path} className="text-text px-4 font-medium hover:text-primary">{label}</Link>
+                                <li
+                                    key={id}
+                                    className="w-full"
+                                >
+                                    <Link
+                                        to={path}
+                                        onClick={() => setIsDrawerOpen(false)}
+                                        className="text-lg text-text px-4 font-medium hover:text-primary transition  border-b border-border block py-2"
+                                    >
+                                        {label}
+                                    </Link>
                                 </li>
-                            )
-                            
+                            );
                         })
                     }
                 </ul>
-                <div className="space-x-6">
-                    <Link to="/login" className="px-6 py-1.5 rounded font-medium border-2 border-primary text-primary">Login</Link>
-                    <Link to="/signup" className="px-6 py-2 rounded font-medium bg-primary text-on-primary ">Get started</Link>
+
+                <div>
+                    <div className="w-full  flex items-center justify-center gap-6 p-6 ">
+                        <Link
+                            to="/login"
+                            onClick={() => setIsDrawerOpen(false)}
+                            className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary"
+                        >
+                            Login
+                        </Link>
+                        <Link
+                            to="/signup"
+                            onClick={() => setIsDrawerOpen(false)}
+                            className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary "
+                        >
+                            Get started
+                        </Link>
+                    </div>
+                    <Link to="/add-to-favourite" onClick={() => setIsDrawerOpen(false)} className="text-info flex justify-center items-center gap-2 py-2 mb-6 rounded-md border-2 border-info  px-6 ">Favourite<Heart /></Link>
                 </div>
-            </nav>
-        </header>
-    )
-}
+            </div>
+    </header>
+  );
+};
 
 export default Header;
