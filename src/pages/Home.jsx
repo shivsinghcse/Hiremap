@@ -7,12 +7,8 @@ const Home = () => {
     return (
         <div className='md:w-[75%] mx-auto px-4 py-8 md:p-8'>
             <Hero />
-            <section id="features" className='min-h-screen'>
-                <Features />
-            </section>
-            <section id="about" className='min-h-screen'>
-                <About />
-            </section>
+            <Features />
+            <About />
             <section id="contact" className='min-h-screen'>
                 <Contact />
             </section>
