@@ -9,9 +9,7 @@ const Home = () => {
             <Hero />
             <Features />
             <About />
-            <section id="contact" className='min-h-screen'>
-                <Contact />
-            </section>
+            <Contact />
         </div>
     )
 }
