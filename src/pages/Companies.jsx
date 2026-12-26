@@ -29,7 +29,7 @@ const Companies = () => {
                     name: err.name,
                     message: err.message,
                 })
-                console.log(err.message)
+                // console.log(err.message)
             }
         }
         
@@ -53,9 +53,8 @@ const Companies = () => {
     
 
     
-    console.log(showingCompanyList)
-    console.log(searchText)
-
+    // console.log(showingCompanyList)
+    // console.log(searchText)
     return (
         error ? <ErrorPage  error={error}/> :
 
@@ -63,7 +62,7 @@ const Companies = () => {
             ? 
             <>
                 <SearchCompanies searchText={searchText} setSearchText={setSearchText} />
-                <main className="mx-auto w-full max-w-6xl flex flex-wrap gap-10 flex-1 px-6 py-16 ">
+                <main className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-8 px-6 py-16">
                     {
                         showingCompanyList.map((company) => {   
                             return (
@@ -73,7 +72,7 @@ const Companies = () => {
                     }
 
                 </main>
-                <button onClick={() => setPageNo(prev => prev + 1)} className={`${showingCompanyList.length === companiesList.length ? 'hidden' : 'block'} w-fit text-center mx-auto py-4 px-12 text-lg font-medium shadow-lg hover:bg-primary active:scale-95 transition cursor-pointer rounded-md bg-info text-on-primary mb-10`}>Load more</button>
+                <button onClick={() => setPageNo(prev => prev + 1)} className={`${showingCompanyList.length === companiesList.length ? 'hidden' : 'block'} w-fit text-center mx-auto py-4 px-12 text-lg font-medium shadow-lg hover:scale-102 active:scale-95 transition duration-300 cursor-pointer rounded-md bg-info text-on-primary mb-10 select-none`}>Load more</button>
             </>
             :
             <CompaniesShimmer />
