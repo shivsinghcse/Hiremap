@@ -47,8 +47,8 @@ const SearchCompanies = ({ searchText, setSearchText }) => {
   }, []);
 
   return (
-    <div className="mx-auto mt-12 w-full max-w-4xl space-y-4 px-6 text-center">
-        <h1 className="text-3xl font-semibold text-primary md:text-5xl">
+    <div className="mx-auto mt-12 w-full max-w-4xl space-y-4 px-6 text-center select-none">
+        <h1 className="text-3xl font-semibold text-info md:text-5xl">
             Find your dream company
         </h1>
         <p className="text-base text-muted md:text-lg">
