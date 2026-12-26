@@ -5,6 +5,7 @@ import NotFound from "./pages/NotFound";
 import Companies from "./pages/Companies";
 import ComingSoon from "./pages/ComingSoon";
 import CompanyDetails from "./pages/CompanyDetails";
+import 'remixicon/fonts/remixicon.css'
 
 const App = () => {
   return (
@@ -19,6 +20,10 @@ const App = () => {
         <Route path="/resume-reviewer" element={<ComingSoon />} />
         <Route path="/login" element={<ComingSoon />} />
         <Route path="/signup" element={<ComingSoon />} />
+        <Route path="/careers" element={<ComingSoon />} />
+        <Route path="/privacy-policy" element={<ComingSoon />} />
+        <Route path="/terms-of-service" element={<ComingSoon />} />
+        <Route path="/cookie-policy" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
