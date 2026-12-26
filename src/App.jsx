@@ -8,6 +8,7 @@ import CompanyDetails from "./pages/CompanyDetails";
 import 'remixicon/fonts/remixicon.css'
 import Signup from "./pages/Signup";
 import Login from "./pages/Login"
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const App = () => {
   return (
@@ -23,7 +24,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/careers" element={<ComingSoon />} />
-        <Route path="/privacy-policy" element={<ComingSoon />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<ComingSoon />} />
         <Route path="/cookie-policy" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
