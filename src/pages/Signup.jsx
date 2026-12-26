@@ -35,10 +35,10 @@ const Signup = () => {
         <div className="bg-background min-h-[85vh] px-2 md:px-4 py-12 w-full flex justify-center items-center">
             <div className="bg-surface px-4 md:px-6 py-12 w-full max-w-2xl rounded-lg shadow-lg border border-border flex flex-col justify-center items-center gap-6">
 
-                <div className="flex flex-col justify-center items-center gap-4">
+                <div className="flex flex-col justify-center items-center gap-3 md:gap-4">
                     <Link to={'/'} className="flex items-center gap-2">
-                        <img src="/favicon/favicon.svg" alt="hiremap logo" className="w-12 h-12 shadow-lg"/>
-                        <p className="text-5xl font-bold">Hire<span className="text-info">map</span></p>
+                        <img src="/favicon/favicon.svg" alt="hiremap logo" className="w-8 md:w-12 h-8 md:h-12 shadow-lg"/>
+                        <p className="text-3xl md:text-5xl font-bold">Hire<span className="text-info">map</span></p>
                     </Link>
                     <div className="text-center">
                         <h1 className="text-xl md:text-3xl text-text font-semibold">Create your account</h1>
