@@ -7,6 +7,7 @@ import ComingSoon from "./pages/ComingSoon";
 import CompanyDetails from "./pages/CompanyDetails";
 import 'remixicon/fonts/remixicon.css'
 import Signup from "./pages/Signup";
+import Login from "./pages/Login"
 
 const App = () => {
   return (
@@ -19,7 +20,7 @@ const App = () => {
         <Route path="/tools" element={<ComingSoon />} />
         <Route path="/add-to-favourite" element={<ComingSoon />} />
         <Route path="/resume-reviewer" element={<ComingSoon />} />
-        <Route path="/login" element={<ComingSoon />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/careers" element={<ComingSoon />} />
         <Route path="/privacy-policy" element={<ComingSoon />} />
