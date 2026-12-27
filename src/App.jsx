@@ -11,6 +11,7 @@ import Login from "./pages/Login"
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import CookiePolicy from "./pages/CookiePolicy";
+import Favourites from "./pages/Favourites";
 
 const App = () => {
   return (
@@ -21,7 +22,7 @@ const App = () => {
         <Route path="/companies/:slug" element={<CompanyDetails />} />
         <Route path="/application-tracker" element={<ComingSoon />} />
         <Route path="/tools" element={<ComingSoon />} />
-        <Route path="/add-to-favourite" element={<ComingSoon />} />
+        <Route path="/add-to-favourite" element={<Favourites />} />
         <Route path="/resume-reviewer" element={<ComingSoon />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />

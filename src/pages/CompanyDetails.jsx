@@ -69,7 +69,7 @@ const CompanyDetails = () => {
                 </div>
 
                 <div className="min-w-0">
-                    <h1 className="text-foreground text-5xl sm:text-6xl font-extrabold tracking-tight break-words">{company.name}</h1>
+                    <h1 className="text-foreground text-5xl sm:text-6xl font-extrabold tracking-tight wrap-break-words">{company.name}</h1>
                     <p className="mt-3 max-w-2xl text-xl text-muted">{company.one_liner}</p>
 
                     {company.former_names?.length > 0 && (
