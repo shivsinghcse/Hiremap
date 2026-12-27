@@ -1,6 +1,8 @@
-import { Link } from "react-router";
-import { Heart, Menu } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+import { Heart, LogOut, Menu, User } from "lucide-react";
 import { useState } from "react";
+import { supabase } from "../lib/supabaseClient";
+import toast from "react-hot-toast";
 const navLinks = [
   {
     id: 101,
@@ -39,8 +41,23 @@ const navLinks = [
   },
 ];
 
-const Header = () => {
+const Header = ({session}) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isProfileCardOpen, setIsProfileCardOpen] = useState(false)
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut()
+    if(error){
+        toast.error(error.message)
+        return
+    }
+
+    setIsProfileCardOpen(false)
+    setIsDrawerOpen(false)
+    toast.success('Logged out successfully')
+    navigate('/')
+  }
 
   return (
     <header className="sticky top-0  bg-background z-50">
@@ -72,28 +89,53 @@ const Header = () => {
                 }
             </ul>
 
-            <div className="flex items-center justify-center gap-6">
+            <div className=" flex items-center justify-center gap-6">
                 <Link to="/add-to-favourite" className="text-primary transition active:scale-95">
                     <Heart />
                 </Link>
-                <Link
-                    to="/login"
-                    className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary transition active:scale-95"
-                >
-                    Login
-                </Link>
-                <Link
-                    to="/signup"
-                    className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary transition active:scale-95"
-                >
-                    Get Started Free
-                </Link>
+                {
+                    session ?
+                    <div className="relative">
+                        <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-primary rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-primary/60 transition duration-300 ring-2 ring-primary/20"><User size={18}/></button>
+
+                        {
+                            isProfileCardOpen && 
+                            <div className="absolute top-16 right-0 lg:right-[10%] w-48 mt-3 px-6 py-4 bg-background border border-border rounded-lg shadow-lg ">
+                                <div className="flex justify-start items-center gap-2 px-2">
+                                    <User size={16}/>
+                                    <p className="text-base text-text font-medium">{session?.user?.user_metadata?.userName || session?.user?.email}</p>
+                                </div>
+                                <hr className="border-border my-3"/>
+                                <button className="flex items-center gap-2 px-2 cursor-pointer" onClick={handleLogout}>
+                                    <LogOut size={16}/>
+                                    Logout
+                                </button>
+                            </div>
+                        }
+                        
+                    </div>
+                    :
+                    <>
+                        <Link
+                            to="/login"
+                            className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary transition active:scale-95"
+                        >
+                            Login
+                        </Link>
+                        <Link
+                            to="/signup"
+                            className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary transition active:scale-95"
+                        >
+                            Get Started Free
+                        </Link>
+                    </>
+                }
             </div>
         </nav>
 
             
             
-            <nav className="lg:hidden flex justify-between px-4 items-center shadow-lg py-3">
+            <nav className=" relative lg:hidden flex justify-between px-4 items-center shadow-lg py-3">
                 <div>
                     <Link
                         to="/"
@@ -103,12 +145,38 @@ const Header = () => {
                     </Link>
                 </div>
 
-                <button
-                onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-                className="border-2 border-primary rounded-md p-2 active:scale-95 transition"
-                >
-                <Menu />
-                </button>
+                <div className="flex items-center gap-5">
+                    {
+                        session &&
+                        <>
+                            <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-primary rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-primary/60 transition duration-300 ring-2 ring-primary/20"><User size={18}/></button>
+
+                            {
+                                isProfileCardOpen && 
+                                <div className="absolute top-20 right-2 max-w-xl px-6 py-4 bg-background border border-border rounded-lg shadow-lg ">
+                                    <div className="flex justify-start items-center gap-2 px-2">
+                                        <User size={16}/>
+                                        <p className="text-base text-text font-medium">{session?.user?.user_metadata?.userName || session?.user?.email}</p>
+                                    </div>
+                                    <hr className="border-border my-3"/>
+                                    <button className="flex items-center gap-2 px-2 cursor-pointer" onClick={handleLogout}>
+                                        <LogOut size={16}/>
+                                        Logout
+                                    </button>
+                                </div>
+                            }
+                            
+                        </>
+
+                    }
+
+                    <button
+                    onClick={() => setIsDrawerOpen(!isDrawerOpen)}
+                    className="border-2 border-primary rounded-md p-2 active:scale-95 transition"
+                    >
+                        <Menu />
+                    </button>
+                </div>   
             </nav>
 
             <div className={`lg:hidden bg-background w-full h-[92vh] pb-16 p-6 fixed top-18 right-0 flex flex-col justify-between transition-transform duration-300 ${isDrawerOpen ? 'translate-x-0' : 'translate-x-full'} `}>
@@ -134,22 +202,25 @@ const Header = () => {
                 </ul>
 
                 <div>
-                    <div className="w-full  flex items-center justify-center gap-6 p-6 ">
-                        <Link
-                            to="/login"
-                            onClick={() => setIsDrawerOpen(false)}
-                            className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary"
-                        >
-                            Login
-                        </Link>
-                        <Link
-                            to="/signup"
-                            onClick={() => setIsDrawerOpen(false)}
-                            className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary "
-                        >
-                            Get started
-                        </Link>
-                    </div>
+                    {
+                        !session &&
+                        <div className="w-full  flex items-center justify-center gap-6 p-6 ">
+                            <Link
+                                to="/login"
+                                onClick={() => setIsDrawerOpen(false)}
+                                className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary"
+                            >
+                                Login
+                            </Link>
+                            <Link
+                                to="/signup"
+                                onClick={() => setIsDrawerOpen(false)}
+                                className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary "
+                            >
+                                Get started
+                            </Link>
+                        </div>
+                    }
                     <Link to="/add-to-favourite" onClick={() => setIsDrawerOpen(false)} className="text-info flex justify-center items-center gap-2 py-2 mb-6 rounded-md border-2 border-info  px-6 ">Favourite<Heart /></Link>
                 </div>
             </div>

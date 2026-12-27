@@ -3,7 +3,7 @@ import Footer from "./Footer"
 import Header from "./Header"
 import { useEffect } from "react";
 
-const Layout = () => {
+const Layout = ({session}) => {
     const {hash, key} = useLocation();
 
     useEffect(()=>{
@@ -15,7 +15,7 @@ const Layout = () => {
     }, [hash, key])
     return (
         <div className="flex flex-col min-h-screen bg-background">
-            <Header />
+            <Header session={session}/>
             <Outlet />
             <Footer />
         </div>
