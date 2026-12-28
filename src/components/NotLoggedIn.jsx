@@ -3,9 +3,9 @@ import { Lock } from "lucide-react"
 
 const NotLoggedIn = ({title, description}) => {
     return (
-        <div className="flex flex-col min-h-[70vh] items-center justify-center gap-4 py-20 text-center px-6">
-            <div className="p-4 rounded-full bg-info/10">
-                <Lock className="text-info" size={32} />
+        <div className="flex flex-col items-center justify-center gap-4 py-20 text-center px-6">
+            <div className="p-4 rounded-full bg-primary/10">
+                <Lock className="text-primary" size={32} />
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-text">{title}</h2>
             <p className="text-muted max-w-md">{description}</p>
