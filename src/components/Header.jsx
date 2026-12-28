@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 const navLinks = [
   {
     id: 101,
-    label: "Companies",
+    label: "Explore companies",
     path: "/companies",
   },
   {
@@ -60,15 +60,16 @@ const Header = ({session}) => {
   }
 
   return (
-    <header className="sticky top-0  bg-background z-50">
+    <header className="sticky top-0  bg-background z-50 border-b border-border">
 
         <nav className="hidden lg:flex justify-around items-center shadow-lg py-4">
             <div>
                 <Link
                     to="/"
-                    className="text-2xl md:text-4xl font-semibold md:font-bold text-primary text-shadow-md"
+                    className="flex items-center gap-2"
                 >
-                    Hiremap
+                    <img src="/favicon/favicon.svg" alt="hiremap company logo" className="w-8 md:w-12 h-8 md:h-12 shadow-lg"/>
+                    <p className="text-3xl md:text-5xl font-bold">Hire<span className="text-info">map</span></p>
                 </Link>
             </div>
 
@@ -79,7 +80,7 @@ const Header = ({session}) => {
                             <li key={id}>
                                 <Link
                                     to={path}
-                                    className="text-lg text-text px-4 font-medium hover:text-primary transition"
+                                    className="text-lg text-text px-4 font-medium hover:text-info transition"
                                 >
                                     {label}
                                 </Link>
@@ -90,13 +91,13 @@ const Header = ({session}) => {
             </ul>
 
             <div className=" flex items-center justify-center gap-6">
-                <Link to="/add-to-favourite" className="text-primary transition active:scale-95">
+                <Link to="/add-to-favourite" className="text-info transition active:scale-95">
                     <Heart />
                 </Link>
                 {
                     session ?
                     <div className="relative">
-                        <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-primary rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-primary/60 transition duration-300 ring-2 ring-primary/20"><User size={18}/></button>
+                        <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-info rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-info/60 transition duration-300 ring-2 ring-info/20"><User size={18}/></button>
 
                         {
                             isProfileCardOpen && 
@@ -118,15 +119,15 @@ const Header = ({session}) => {
                     <>
                         <Link
                             to="/login"
-                            className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary transition active:scale-95"
+                            className="px-6 py-1.5 rounded text-lg font-medium border-2 border-info text-info transition active:scale-95"
                         >
                             Login
                         </Link>
                         <Link
                             to="/signup"
-                            className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary transition active:scale-95"
+                            className="px-6 py-2 rounded text-lg font-medium bg-info text-on-info text-on-primary transition active:scale-95"
                         >
-                            Get Started Free
+                            Get Started
                         </Link>
                     </>
                 }
@@ -139,9 +140,10 @@ const Header = ({session}) => {
                 <div>
                     <Link
                         to="/"
-                        className="text-2xl md:text-4xl font-semibold md:font-bold text-primary text-shadow-md"
-                        >
-                        Hiremap
+                        className="flex items-center gap-2"
+                    >
+                        <img src="/favicon/favicon.svg" alt="hiremap company logo" className="w-8 md:w-12 h-8 md:h-12 shadow-lg"/>
+                        <p className="text-3xl md:text-5xl font-bold">Hire<span className="text-info">map</span></p>
                     </Link>
                 </div>
 
@@ -149,7 +151,7 @@ const Header = ({session}) => {
                     {
                         session &&
                         <>
-                            <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-primary rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-primary/60 transition duration-300 ring-2 ring-primary/20"><User size={18}/></button>
+                            <button onClick={() => setIsProfileCardOpen(!isProfileCardOpen)} className="border border-border text-info rounded-full w-12 h-12 cursor-pointer flex items-center justify-center hover:border-info/60 transition duration-300 ring-2 ring-info/20"><User size={18}/></button>
 
                             {
                                 isProfileCardOpen && 
@@ -172,7 +174,7 @@ const Header = ({session}) => {
 
                     <button
                     onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-                    className="border-2 border-primary rounded-md p-2 active:scale-95 transition"
+                    className="border-2 border-info text-info rounded-md p-2 active:scale-95 transition"
                     >
                         <Menu />
                     </button>
@@ -191,7 +193,7 @@ const Header = ({session}) => {
                                     <Link
                                         to={path}
                                         onClick={() => setIsDrawerOpen(false)}
-                                        className="text-lg text-text px-4 font-medium hover:text-primary transition  border-b border-border block py-2"
+                                        className="text-lg text-text px-4 font-medium hover:text-info transition  border-b border-border block py-2"
                                     >
                                         {label}
                                     </Link>
@@ -208,14 +210,14 @@ const Header = ({session}) => {
                             <Link
                                 to="/login"
                                 onClick={() => setIsDrawerOpen(false)}
-                                className="px-6 py-1.5 rounded text-lg font-medium border-2 border-primary text-primary"
+                                className="px-6 py-1.5 rounded text-lg font-medium border-2 border-info text-info"
                             >
                                 Login
                             </Link>
                             <Link
                                 to="/signup"
                                 onClick={() => setIsDrawerOpen(false)}
-                                className="px-6 py-2 rounded text-lg font-medium bg-primary text-on-primary "
+                                className="px-6 py-2 rounded text-lg font-medium bg-info text-on-primary "
                             >
                                 Get started
                             </Link>

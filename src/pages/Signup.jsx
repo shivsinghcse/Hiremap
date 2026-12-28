@@ -129,7 +129,7 @@ const Signup = ({session}) => {
               name="password"
               id="password"
               value={form.password}
-              placeholder="********"
+              placeholder="••••••••"
               autoComplete="new-password"
               required
               className="border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background pr-12"
@@ -138,7 +138,7 @@ const Signup = ({session}) => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-12 md:top-11 text-muted"
+              className="absolute right-4 top-12 md:top-11 text-muted cursor-pointer"
               aria-label="Toggle password visibility"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}

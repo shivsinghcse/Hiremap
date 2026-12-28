@@ -48,11 +48,11 @@ const SearchCompanies = ({ searchText, setSearchText }) => {
 
   return (
     <div className="mx-auto mt-12 w-full max-w-4xl space-y-4 px-6 text-center select-none">
-        <h1 className="text-3xl font-semibold text-info md:text-5xl">
-            Find your dream company
+        <h1 className="text-3xl text-text font-bold md:text-5xl">
+            Find your <span className="text-info">dream</span> company
         </h1>
         <p className="text-base text-muted md:text-lg">
-            Explore top startups and find where you belong.
+            Explore top companies and find where you belong.
         </p>
         <input
             className="w-full rounded-full border-2 border-border bg-surface-raised px-7 py-3 text-lg text-text shadow-sm transition placeholder:text-muted focus:border-info focus:outline-0 focus:ring-4 focus:ring-info/20 md:text-xl"

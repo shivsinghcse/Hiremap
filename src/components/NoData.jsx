@@ -3,10 +3,10 @@ import { Link } from "react-router"
 
 const NoData = () =>{
     return (
-        <div className="flex justify-center items-center w-full max-w-4xl p-6">
+        <div className="flex justify-center items-center w-full max-w-4xl p-6 min-h-[50vh]">
             <div className="flex flex-col justify-center items-center gap-6">
                 <div className="p-8 shadow-lg ring-4 ring-danger/20 rounded-full bg-danger/20">
-                    <PackageOpen size={146} className="text-danger"/>
+                    <PackageOpen size={96} className="text-danger"/>
                 </div>
                 <div className="text-center">
                     <h2 className="text-2xl font-bold text-text">You haven't added any <span className="text-info">companies</span> yet</h2>
