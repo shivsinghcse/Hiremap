@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react"
-import { useParams, Link } from "react-router"
+import { useParams, Link, useNavigate } from "react-router"
 import ErrorPage from "./ErrorPage";
+import toast from "react-hot-toast";
+import { supabase } from "../lib/supabaseClient";
+import { Heart } from "lucide-react";
 
-const CompanyDetails = () => {
+const CompanyDetails = ({session}) => {
     const [company, setCompany] = useState(null);
     const [error, setError] = useState(null)
+    const [isFavourite, setIsFavourite] = useState(false)
     const {slug} = useParams()
+    const navigate = useNavigate()
 
     useEffect(()=>{
         const fetchCompanyDetails = async () => {
@@ -34,6 +39,44 @@ const CompanyDetails = () => {
         fetchCompanyDetails()
 
     }, [slug])
+
+    useEffect(()=>{
+        const fetchFavouriteStatus = async () => {
+            if(!session){
+                setIsFavourite(false)
+                return
+            }
+
+            const { data, error } = await supabase.from('favourites').select('company_slug').eq('company_slug', slug).maybeSingle()
+
+            if(error){
+                console.log(error.message)
+                return
+            }
+
+            setIsFavourite(data !== null)
+        }
+
+        fetchFavouriteStatus()
+    }, [session, slug])
+
+    const handleAddToFavourite = async () => {
+        if(!session){
+            toast.error("Login to Add to Favourites")
+            navigate('/login')
+            return
+        }
+
+        const { error } = isFavourite ? await supabase.from('favourites').delete().eq('company_slug', slug) : await supabase.from('favourites').insert({company_slug: slug})
+
+        if(error){
+            toast.error('Failed to update favourite')
+            return
+        }
+
+        toast.success(isFavourite ? "Removed from Favourite" : "Added to Favourite")
+        setIsFavourite(!isFavourite)
+    }
 
     // console.log(company)
 
@@ -98,9 +141,10 @@ const CompanyDetails = () => {
                         </a>
                         <button
                             type="button"
-                            className="w-full sm:w-auto min-w-48 inline-flex justify-center items-center rounded-xl border-2 border-primary px-8 py-3.5 text-lg font-semibold transition motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer text-primary hover:bg-primary/10"
+                            onClick={handleAddToFavourite}
+                            className={`w-full sm:w-auto min-w-48 inline-flex justify-center items-center rounded-xl border-2 ${isFavourite ? 'border-danger' : 'border-primary'} px-8 py-3.5 text-lg font-semibold transition motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer text-primary hover:bg-primary/10`}
                         >
-                            Add to favourite
+                            {isFavourite ? <span className="flex items-center gap-2 text-danger border-danger">Added to Favourites <Heart color="red" fill="red" size={16}/></span> : <span className="flex items-center gap-2">Add to favourite <Heart size={16}/></span>}
                         </button>
                     </div>
                 </div>

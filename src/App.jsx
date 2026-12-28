@@ -41,11 +41,11 @@ const App = () => {
       <Routes>
         <Route element={<Layout session={session}/>}>
           <Route index element={<Home />} />
-          <Route path="/companies" element={<Companies />} />
-          <Route path="/companies/:slug" element={<CompanyDetails />} />
+          <Route path="/companies" element={<Companies session={session}/>} />
+          <Route path="/companies/:slug" element={<CompanyDetails session={session} />} />
           <Route path="/application-tracker" element={<ComingSoon />} />
           <Route path="/tools" element={<ComingSoon />} />
-          <Route path="/add-to-favourite" element={<Favourites />} />
+          <Route path="/add-to-favourite" element={<Favourites session={session} />} />
           <Route path="/resume-reviewer" element={<ComingSoon />} />
           <Route path="/login" element={<Login session={session} />} />
           <Route path="/signup" element={<Signup session={session} />} />

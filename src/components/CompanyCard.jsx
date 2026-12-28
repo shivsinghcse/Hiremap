@@ -1,25 +1,48 @@
 import { Dot, Heart, MapPin } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router";
+import toast from "react-hot-toast";
+import { Link, useNavigate } from "react-router";
+import { supabase } from "../lib/supabaseClient";
 
 
-const CompanyCard = ({metadata}) => {
+const CompanyCard = ({metadata, session, isAddToFavourite, onToggleFavourite}) => {
     const {small_logo_thumb_url, name, industry, stage, all_locations, team_size, slug} = metadata;
 
-    const [isAddedToFavourite, setIsAddedToFavourite] = useState(false)
+    const navigate = useNavigate()
+
 
     const formatter = new Intl.NumberFormat('en-IN');
+
+    const handleAddToFavourite = async (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+
+        if(!session){
+            toast.error("Login to Add to Favourites")
+            navigate('/login')
+            return
+        }
+
+
+        const { error } = isAddToFavourite ? await supabase.from('favourites').delete().eq('company_slug', slug) : await supabase.from('favourites').insert({company_slug: slug})
+
+
+        if(error){
+            toast.error('Failed to add to favourite')
+            return
+        }
+
+        toast.success(`${isAddToFavourite ? "Removed from Favourite" : "Added to Favourite"}`)
+
+        onToggleFavourite(slug)
+
+    }
     
     return (
         <Link to={`/companies/${slug}`} className="p-4 border border-border shadow-md rounded-lg h-full w-full space-y-2 select-none bg-background">
             <div className="flex justify-between items-start">
-                <img src={small_logo_thumb_url !== '/company/thumb/missing.png' ? small_logo_thumb_url : 'https://placehold.co/400'} alt={`${name}-logo`} className="w-full max-w-22 shadow-md rounded-lg border border-border"/>
-                <button className="text-muted cursor-pointer active:scale-95 transition duration-300" onClick={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    setIsAddedToFavourite(!isAddedToFavourite)
-                }}>
-                    {isAddedToFavourite ? <Heart color="red" fill="red"/> : <Heart />}
+                <img src={small_logo_thumb_url !== '/company/thumb/missing.png' ? small_logo_thumb_url : 'https://placehold.co/400'} alt={`${name}-logo`} className="w-full max-w-22 shadow-md rounded-lg border border-border" loading="lazy"/>
+                <button className="text-muted cursor-pointer active:scale-95 transition duration-300" onClick={handleAddToFavourite}>
+                    {isAddToFavourite ? <Heart color="red" fill="red"/> : <Heart />}
                 </button>
             </div>
             <h2 className="text-xl font-semibold">{name}</h2>

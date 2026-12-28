@@ -3,12 +3,22 @@ import CompanyCard from "../components/CompanyCard";
 import CompaniesShimmer from "./CompaniesShimmer";
 import ErrorPage from "./ErrorPage";
 import SearchCompanies from "../components/SearchCompanies";
+import { supabase } from "../lib/supabaseClient";
 
-const Companies = () => {
+const Companies = ({session}) => {
     const [companiesList, setCompaniesList] = useState(null);
     const [pageNo, setPageNo] = useState(0);  
     const [error, setError] = useState(null)    
     const [searchText, setSearchText] = useState("");
+    const [savedSlugs, setSavedSlugs] = useState([])
+
+    const handleToggleSavedSlug = (slug) => {
+        if(savedSlugs.includes(slug)){
+            setSavedSlugs(savedSlugs.filter(item => item !== slug))
+        } else {
+            setSavedSlugs([...savedSlugs, slug])
+        }
+    }
 
 
     useEffect(()=>{
@@ -55,6 +65,30 @@ const Companies = () => {
     
     // console.log(showingCompanyList)
     // console.log(searchText)
+
+    useEffect(()=>{
+        const fetchAddToFavourites = async () => {
+            if(!session){
+                setSavedSlugs([])
+                return
+            }
+
+            const { data, error } = await supabase.from('favourites').select('company_slug')
+
+            if(error){
+                console.log(error.message)
+                return
+            }
+
+            const slugs = data.map(item => item.company_slug)
+            setSavedSlugs(slugs)
+        }
+
+        fetchAddToFavourites()
+        
+    }, [session])
+
+
     return (
         error ? <ErrorPage  error={error}/> :
 
@@ -66,11 +100,16 @@ const Companies = () => {
                     {
                         showingCompanyList.map((company) => {   
                             return (
-                                <CompanyCard key={company.id} metadata={company} loading="lazy"/>
+                                <CompanyCard 
+                                    key={company.id} 
+                                    metadata={company} 
+                                    session={session}
+                                    isAddToFavourite={savedSlugs.includes(company.slug)}
+                                    onToggleFavourite={handleToggleSavedSlug} 
+                                />
                             )
                         })
                     }
-
                 </main>
                 <button onClick={() => setPageNo(prev => prev + 1)} className={`${showingCompanyList.length === companiesList.length ? 'hidden' : 'block'} w-fit text-center mx-auto py-4 px-12 text-lg font-medium shadow-lg hover:scale-102 active:scale-95 transition duration-300 cursor-pointer rounded-md bg-info text-on-primary mb-10 select-none`}>Load more</button>
             </>
