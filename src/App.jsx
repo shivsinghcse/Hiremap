@@ -15,6 +15,7 @@ import Favourites from "./pages/Favourites";
 import { Toaster } from "react-hot-toast";
 import { supabase } from "./lib/supabaseClient";
 import { useEffect, useState } from "react";
+import ApplicationTracker from "./pages/ApplicationTracker";
 
 const App = () => {
   const [session, setSession] = useState(null);
@@ -43,7 +44,7 @@ const App = () => {
           <Route index element={<Home />} />
           <Route path="/companies" element={<Companies session={session}/>} />
           <Route path="/companies/:slug" element={<CompanyDetails session={session} />} />
-          <Route path="/application-tracker" element={<ComingSoon />} />
+          <Route path="/application-tracker" element={<ApplicationTracker session={session} />} />
           <Route path="/tools" element={<ComingSoon />} />
           <Route path="/add-to-favourite" element={<Favourites session={session} />} />
           <Route path="/resume-reviewer" element={<ComingSoon />} />

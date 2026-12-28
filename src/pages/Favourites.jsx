@@ -134,7 +134,10 @@ const Favourites = ({session}) => {
                     </>
                     :
                     <>
-                        <NotLoggedIn />
+                        <NotLoggedIn
+                            title={'Login to see your favourites'}
+                            description={'Your saved companies are linked to your account. Login to view and manage them.'}
+                        />
                     </>
 
                 }
