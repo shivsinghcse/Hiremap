@@ -1,5 +1,29 @@
 import { Link } from "react-router";
 
+const socialIcons = [
+    {
+        id:1,
+        icon: 'twitter-x',
+        path: 'https://www.x.com'
+    },
+    {
+        id:2,
+        icon: 'linkedin',
+        path: 'https://www.linkedin.com'
+    },
+    {
+        id:3,
+        icon: 'instagram',
+        path: 'https://www.instagram.com'
+    },
+    {
+        id:4,
+        icon: 'github',
+        path: 'https://www.github.com'
+    },
+
+]
+
 const Footer = () => {
   return (
     <footer className="border-t shadow-lg shadow-black/50 border-border bg-surface">
@@ -12,18 +36,16 @@ const Footer = () => {
             </Link>
             <p className="text-muted w-full max-w-xs">Search and explore <span className="text-text font-semibold">5,000+</span> top startup companies and find your dream company.</p>
             <div className="flex items-center gap-4">
-                <a href='https://www.x.com' target="_blank" rel="noreferrer" aria-label="x-icon" className="border border-border  p-3 rounded-full bg-surface drop-shadow-2xl">
-                    <i className="ri-twitter-x-line"></i>
-                </a>
-                <a href='https://www.linkedin.com' target="_blank" rel="noreferrer" aria-label="linkedin icon" className="border border-border p-3 rounded-full bg-surface drop-shadow-2xl">
-                    <i className="ri-linkedin-line"></i>
-                </a>
-                <a href='https://www.instagram.com' target="_blank" rel="noreferrer" aria-label="instagram-icon" className="border border-border p-3 rounded-full bg-surface drop-shadow-2xl">
-                    <i className="ri-instagram-line"></i>
-                </a>
-                <a href='https://www.github.com' target="_blank" rel="noreferrer" aria-label="github-icon" className="border border-border p-3 rounded-full bg-surface drop-shadow-2xl">
-                    <i className="ri-github-line"></i>
-                </a>
+                {
+                    socialIcons.map(({id, icon, path}) => (
+                  
+                        <a href={path} target="_blank" rel="noreferrer" aria-label="github-icon" className="border border-border ring-2 ring-surface h-8 w-8  p-2 rounded-full bg-surface drop-shadow-2xl flex items-center justify-center">
+                            <i className={`ri-${icon}-line`}></i>
+                        </a>
+                        
+                    ))
+                }
+                
             </div>
         </div>
 
