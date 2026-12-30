@@ -16,6 +16,7 @@ import { Toaster } from "react-hot-toast";
 import { supabase } from "./lib/supabaseClient";
 import { useEffect, useState } from "react";
 import ApplicationTracker from "./pages/ApplicationTracker";
+import Careers from "./pages/Careers";
 
 const App = () => {
   const [session, setSession] = useState(null);
@@ -50,7 +51,7 @@ const App = () => {
           <Route path="/resume-reviewer" element={<ComingSoon />} />
           <Route path="/login" element={<Login session={session} />} />
           <Route path="/signup" element={<Signup session={session} />} />
-          <Route path="/careers" element={<ComingSoon />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
