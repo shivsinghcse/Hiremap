@@ -9,16 +9,16 @@ const navLinks = [
     label: "Explore companies",
     path: "/companies",
   },
-  {
-    id: 102,
-    label: "Tools",
-    path: "/tools",
-  },
 //   {
 //     id: 102,
-//     label: "Application Tracker",
-//     path: "/application-tracker",
+//     label: "Tools",
+//     path: "/tools",
 //   },
+  {
+    id: 102,
+    label: "Application Tracker",
+    path: "/application-tracker",
+  },
 //   {
 //     id: 103,
 //     label: "AI Resume Reviewer",

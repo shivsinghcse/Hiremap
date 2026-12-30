@@ -26,7 +26,7 @@ const socialIcons = [
 
 const Footer = () => {
   return (
-    <footer className="border-t shadow-lg shadow-black/50 border-border bg-surface">
+    <footer className="border shadow-xs shadow-black/50 border-border bg-surface">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-3">
         
         <div className="flex flex-col justify-start gap-6">
@@ -39,7 +39,7 @@ const Footer = () => {
                 {
                     socialIcons.map(({id, icon, path}) => (
                   
-                        <a href={path} target="_blank" rel="noreferrer" aria-label="github-icon" className="border border-border ring-2 ring-surface h-8 w-8  p-2 rounded-full bg-surface drop-shadow-2xl flex items-center justify-center">
+                        <a key={id} href={path} target="_blank" rel="noreferrer" aria-label="github-icon" className="border border-border ring-2 ring-surface h-8 w-8  p-2 rounded-full bg-surface drop-shadow-2xl flex items-center justify-center">
                             <i className={`ri-${icon}-line`}></i>
                         </a>
                         

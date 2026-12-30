@@ -14,9 +14,11 @@ const Layout = ({session}) => {
         }
     }, [hash, key])
     return (
-        <div className="flex flex-col min-h-screen bg-background">
+        <div className="flex flex-col min-h-dvh bg-background">
             <Header session={session}/>
-            <Outlet />
+            <main className="flex-1 flex flex-col">
+                <Outlet />
+            </main>
             <Footer />
         </div>
     )
