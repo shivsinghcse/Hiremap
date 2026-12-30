@@ -1,27 +1,30 @@
-const CompanyCardShimmer = () => {
-    return (
-        <div className="w-60 border border-border rounded shadow-lg bg-surface-raised animate-pulse">
-            <div>
-                <div className="border-b border-border w-60 h-60 flex justify-center items-center">
-                    <div className="w-24 h-24 bg-border rounded"></div>
-                </div>
+const CompanyCardShimmer = ({animation=true}) => {
+  console.log(animation)
+  return (
+    <div
+      aria-hidden="true"
+      className={`${animation ? 'motion-safe:animate-pulse' : 'motion-safe:animate-none'} w-full max-w-70 p-4 border border-border shadow-lg rounded-lg bg-surface h-full space-y-3`}
+    >
+      <div className="flex justify-between items-start">
+        <div className="w-20 h-20 shrink-0 bg-muted/20 rounded-lg" />
+        <div className="w-8 h-8 shrink-0 bg-muted/20 rounded-lg" />
+      </div>
 
-                <div className="px-2 py-2 space-y-2">
-                    <div className="flex justify-between items-center">
-                        <div className="h-5 w-28 bg-border rounded"></div>
-                        <div className="h-4 w-12 bg-border rounded"></div>
-                    </div>
+      <div className="w-2/3 h-6 rounded bg-muted/20" />
 
-                    <div className="h-4 w-full bg-border rounded"></div>
+      <div className="space-y-2">
+        <div className="w-full h-4 rounded bg-muted/20" />
+        <div className="w-1/2 h-4 rounded bg-muted/20" />
+      </div>
 
-                    <div className="flex justify-between items-center">
-                        <div className="h-3 w-16 bg-border rounded"></div>
-                        <div className="h-3 w-16 bg-border rounded"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
+      <div className="border-b border-border" />
 
-export default CompanyCardShimmer
+      <div className="flex justify-between items-center gap-3">
+        <div className="flex-1 h-10 rounded-lg bg-muted/20" />
+        <div className="flex-1 h-10 rounded-lg bg-muted/20" />
+      </div>
+    </div>
+  );
+};
+
+export default CompanyCardShimmer;

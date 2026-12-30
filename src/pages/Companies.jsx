@@ -4,6 +4,8 @@ import CompaniesShimmer from "./CompaniesShimmer";
 import ErrorPage from "./ErrorPage";
 import SearchCompanies from "../components/SearchCompanies";
 import { supabase } from "../lib/supabaseClient";
+import EmptyState from "../components/EmptyState";
+import { BuildingComplex } from "lucide-react";
 
 const Companies = ({session}) => {
     const [companiesList, setCompaniesList] = useState(null);
@@ -96,22 +98,37 @@ const Companies = ({session}) => {
             ? 
             <>
                 <SearchCompanies searchText={searchText} setSearchText={setSearchText} />
-                <main className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-8 px-6 py-16">
-                    {
-                        showingCompanyList.map((company) => {   
-                            return (
-                                <CompanyCard 
-                                    key={company.id} 
-                                    metadata={company} 
-                                    session={session}
-                                    isAddToFavourite={savedSlugs.includes(company.slug)}
-                                    onToggleFavourite={handleToggleSavedSlug} 
-                                />
-                            )
-                        })
+                    
+                    {   
+                        showingCompanyList.length === 0 ? 
+                        <>
+                            <EmptyState
+                                icon={BuildingComplex}
+                                title={`No companies found for "${searchText}"`}
+                                description={`Check the spelling or try a different name. Still can't find it? Tell us through the contact form and we will add it.`}
+                            />
+                        </>
+                        :
+                        <main className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-8 px-6 py-16">
+                            {
+                                showingCompanyList.map((company) => {   
+                                    return (
+                                        <CompanyCard 
+                                            key={company.id} 
+                                            metadata={company} 
+                                            session={session}
+                                            isAddToFavourite={savedSlugs.includes(company.slug)}
+                                            onToggleFavourite={handleToggleSavedSlug} 
+                                        />
+                                    )
+                                })
+                            }
+                                
+                        </main>
                     }
-                </main>
-                <button onClick={() => setPageNo(prev => prev + 1)} className={`${showingCompanyList.length === companiesList.length ? 'hidden' : 'block'} w-fit text-center mx-auto py-4 px-12 text-lg font-medium shadow-lg hover:scale-102 active:scale-95 transition duration-300 cursor-pointer rounded-md bg-info text-on-primary mb-10 select-none`}>Load more</button>
+                {
+                    showingCompanyList.length !== 0 && <button onClick={() => setPageNo(prev => prev + 1)} className={`${showingCompanyList.length === companiesList.length ? 'hidden' : 'block'} w-fit text-center mx-auto py-4 px-12 text-lg font-medium shadow-lg hover:scale-102 active:scale-95 transition duration-300 cursor-pointer rounded-md bg-info text-on-primary mb-10 select-none`}>Load more</button>
+                }
             </>
             :
             <CompaniesShimmer />
