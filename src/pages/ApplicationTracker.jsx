@@ -6,7 +6,9 @@ import {
   ChartPie,
   ClipboardList,
   Download,
+  Pencil,
   Plus,
+  Trash,
   Users,
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -14,7 +16,8 @@ import StatsCard from "../components/StatsCard";
 import toast from "react-hot-toast";
 import { supabase } from "../lib/supabaseClient";
 import ApplicationFormDrawer from "../components/ApplicationFormDrawer";
-import ApplicationTrackerShimmer from "../components/ApplicationTrackerShimmer"
+import ApplicationTrackerShimmer from "../components/ApplicationTrackerShimmer";
+import ConfirmModal from "../components/ConfirmModal";
 
 const ApplicationTracker = ({ session }) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -29,6 +32,8 @@ const ApplicationTracker = ({ session }) => {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [page, setPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
+  const [editingId, setEditingId] = useState(null);
+  const [applicationToDelete, setApplicationToDelete] = useState(null);
 
   const pageSize = 10;
   const from = (page - 1) * pageSize;
@@ -53,7 +58,7 @@ const ApplicationTracker = ({ session }) => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
 
-    const { error } = await supabase.from("applications").insert({
+    const payload = {
       company_name: applicationFormData.companyName.trim(),
       role: applicationFormData.role.trim(),
       work_type: applicationFormData.workType || null,
@@ -64,18 +69,28 @@ const ApplicationTracker = ({ session }) => {
       poc_details: applicationFormData.pocDetails.trim() || null,
       status: applicationFormData.status,
       note: applicationFormData.note.trim() || null,
-    });
+    };
+
+    const query = editingId
+      ? supabase.from("applications").update(payload).eq("id", editingId)
+      : supabase.from("applications").insert(payload);
+
+    const { error } = await query;
 
     if (error) {
       toast.error(error.message);
       return;
     }
 
-    setApplicationFormData(getInitialFormData());
-
     await fetchApplicationsList();
     await fetchStatusList();
-    toast.success("Application added");
+    toast.success(`${editingId ? "Application updated" : "Application added"}`);
+    handleCloseForm();
+  };
+
+  const handleCloseForm = () => {
+    setEditingId(null);
+    setApplicationFormData(getInitialFormData());
     setOpenForm(false);
   };
 
@@ -175,6 +190,77 @@ const ApplicationTracker = ({ session }) => {
     };
   }
 
+  const handleEdit = (application) => {
+    setEditingId(application.id);
+    setApplicationFormData({
+      companyName: application.company_name,
+      role: application.role,
+      workType: application.work_type || "",
+      workMode: application.work_mode || "",
+      location: application.location || "",
+      dateApplied: application.date_applied,
+      poc: application.poc || "",
+      pocDetails: application.poc_details || "",
+      status: application.status,
+      note: application.note || "",
+    });
+
+    setOpenForm(true);
+  };
+
+  const handleDelete = async () => {
+    if (!applicationToDelete) return;
+
+    const { error } = await supabase
+      .from("applications")
+      .delete()
+      .eq("id", applicationToDelete.id);
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
+    toast.success("Application deleted");
+    setApplicationToDelete(null);
+
+    if (applicationList.length === 1 && page > 1) {
+      setPage(page - 1);
+    } else {
+      await fetchApplicationsList();
+    }
+    await fetchStatusList();
+  };
+
+  const handleStatusChange = async (id, newStatus) => {
+    const { error } = await supabase
+      .from("applications")
+      .update({ status: newStatus })
+      .eq("id", id);
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
+    const willLeaveList = selectedTab !== "All" && newStatus !== selectedTab;
+
+    if (willLeaveList && applicationList.length === 1 && page > 1) {
+      setPage(page - 1);
+    } else {
+      await fetchApplicationsList();
+    }
+    await fetchStatusList();
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   const all = statusList.length;
   const hasData = all > 0;
 
@@ -201,6 +287,14 @@ const ApplicationTracker = ({ session }) => {
     { label: "Rejected", count: rejected },
   ];
 
+  const statusStyles = {
+    Applied: "bg-info/10 text-info border-info/30",
+    "No Response": "bg-muted/10 text-muted border-muted/30",
+    Interview: "bg-primary/10 text-primary border-primary/30",
+    Offer: "bg-success/10 text-success border-success/30",
+    Rejected: "bg-danger/10 text-danger border-danger/30",
+  };
+
   if (!session) {
     return (
       <NotLoggedIn
@@ -213,9 +307,7 @@ const ApplicationTracker = ({ session }) => {
   }
 
   if (isLoading) {
-    return (
-      <ApplicationTrackerShimmer />
-    );
+    return <ApplicationTrackerShimmer />;
   }
 
   if (!hasData) {
@@ -225,17 +317,17 @@ const ApplicationTracker = ({ session }) => {
           icon={ClipboardList}
           title="You haven't added any applications yet"
           description="Your application tracker is empty. Add your first application and track it from Applied to Offer."
-          onAction={()=>setOpenForm(true)}
-          buttonLabel={'Add Application'}
+          onAction={() => setOpenForm(true)}
+          buttonLabel={"Add Application"}
         />
         <ApplicationFormDrawer
           isOpen={openForm}
-          onClose={() => setOpenForm(false)}
+          onClose={handleCloseForm}
           formData={applicationFormData}
           onChange={handleFormChange}
           onSubmit={handleFormSubmit}
-          title="Add Application"
-          submitLabel="Add"
+          title={editingId ? "Edit Application" : "Add Application"}
+          submitLabel={editingId ? "Save" : "Add"}
         />
       </>
     );
@@ -243,194 +335,290 @@ const ApplicationTracker = ({ session }) => {
 
   return (
     <>
-      <div className="p-8 w-full max-w-7xl mx-auto">
-        <div className="flex justify-between">
-          <div className="flex flex-col gap-4">
-            <h1 className="text-3xl md:text-5xl font-semibold md:font-bold text-text text-shadow-lg">
-              Application Tracker
-            </h1>
-            <p className="text-sm md:text-base font-medium text-muted">
-              Keep track of every application, interview and offer across top
-              companies - all in one place.
-            </p>
-          </div>
-          <div className="flex gap-4 items-center">
-            <button className="border-2 border-info flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-background text-base text-info font-semibold cursor-pointer active:scale-98 transition">
-              <Download size={16} /> Export
-            </button>
+      <div className="p-4 sm:p-6 lg:p-8 w-full max-w-7xl mx-auto">
+  {/* Header */}
+  <div className="flex flex-col gap-6 md:flex-row md:justify-between md:items-start">
+    <div className="flex flex-col gap-3 sm:gap-4">
+      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold lg:font-bold text-text text-shadow-lg">
+        Application Tracker
+      </h1>
+      <p className="text-sm sm:text-base font-medium text-muted max-w-xl">
+        Keep track of every application, interview and offer across top
+        companies - all in one place.
+      </p>
+    </div>
+    <div className="flex gap-3 sm:gap-4 items-center shrink-0">
+      <button className="flex-1 sm:flex-none border-2 border-info flex items-center justify-center gap-2 px-4 sm:px-5 py-2 rounded-lg bg-background text-sm sm:text-base text-info font-semibold cursor-pointer active:scale-98 transition whitespace-nowrap">
+        <Download size={16} /> Export
+      </button>
+      <button
+        onClick={() => setOpenForm(true)}
+        className="flex-1 sm:flex-none border-2 border-info flex items-center justify-center gap-2 px-4 sm:px-5 py-2 rounded-lg bg-info text-sm sm:text-base text-on-primary font-semibold cursor-pointer active:scale-98 transition whitespace-nowrap"
+      >
+        <Plus size={16} /> Add Application
+      </button>
+    </div>
+  </div>
+
+  {/* Stats */}
+  <div className="my-6 sm:my-8 w-full grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+    <StatsCard
+      icon={BriefcaseBusiness}
+      label="Total Applications"
+      value={all}
+      color="info"
+    />
+    <StatsCard
+      icon={Users}
+      label="Interviews"
+      value={interview}
+      color="primary"
+    />
+    <StatsCard
+      icon={BadgeCheck}
+      label="Offers"
+      value={offer}
+      color="success"
+    />
+    <StatsCard
+      icon={ChartPie}
+      label="Response Rate"
+      value={`${responseRate}%`}
+      color="accent"
+    />
+  </div>
+
+  {/* Table card */}
+  <div className="my-6 sm:my-8 w-full border border-border py-4 sm:py-6 shadow-lg rounded-xl overflow-hidden">
+    {/* Tabs + Search + Sort */}
+    <div className="flex flex-col gap-4 px-4 sm:px-6 xl:flex-row xl:justify-between xl:items-center">
+      <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        {tabs.map(({ label, count }) => {
+          return (
             <button
-              onClick={() => setOpenForm(true)}
-              className="border-2 border-info flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-info text-base text-on-primary font-semibold cursor-pointer active:scale-98 transition"
+              onClick={() => {
+                setSelectedTab(label);
+                setPage(1);
+              }}
+              key={label}
+              className={`${
+                selectedTab === label
+                  ? "bg-info text-on-primary ring-2 ring-info/10 border border-info"
+                  : "border border-border bg-surface text-muted"
+              } shrink-0 whitespace-nowrap flex items-center justify-center gap-2 leading-none cursor-pointer px-3 py-2 rounded-md font-medium text-sm sm:text-base`}
             >
-              <Plus size={16} /> Add Application
+              {label}{" "}
+              <span
+                className={`px-2 py-0.5 text-xs rounded-full ${
+                  selectedTab === label ? "bg-white/20" : "bg-gray-600/20"
+                }`}
+              >
+                {count}
+              </span>
             </button>
-          </div>
-        </div>
-
-        <div className="my-8 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-8">
-          <StatsCard
-            icon={BriefcaseBusiness}
-            label="Total Applications"
-            value={all}
-            color="info"
-          />
-          <StatsCard
-            icon={Users}
-            label="Interviews"
-            value={interview}
-            color="primary"
-          />
-          <StatsCard
-            icon={BadgeCheck}
-            label="Offers"
-            value={offer}
-            color="success"
-          />
-          <StatsCard
-            icon={ChartPie}
-            label="Response Rate"
-            value={`${responseRate}%`}
-            color="accent"
-          />
-        </div>
-
-        <div className="my-8 w-full max-w-7xl mx-auto border border-border py-6 shadow-lg rounded-xl">
-          <div className="flex justify-between gap-4 items-center px-6">
-            <div className="flex items-center gap-3">
-              {tabs.map(({ label, count }) => {
-                return (
-                  <button
-                    onClick={() => {
-                      setSelectedTab(label);
-                      setPage(1);
-                    }}
-                    key={label}
-                    className={`${selectedTab === label ? "bg-info text-on-primary ring-2 ring-info/10 border border-info" : " border border-border bg-surface text-muted"}   flex items-center justify-center gap-2 leading-none  cursor-pointer px-3 py-2 rounded-md font-medium `}
-                  >
-                    {label}{" "}
-                    <span
-                      className={`px-2 py-0.5 text-xs rounded-full ${selectedTab === label ? "bg-white/20" : "bg-gray-600/20"}`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-4">
-              <input
-                type="text"
-                name="searchText"
-                value={searchText}
-                onChange={handleSearchText}
-                placeholder="Search companies or role..."
-                className="border border-border px-4 py-2 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background"
-              />
-              <div className="flex items-center gap-2">
-                <label htmlFor="sortBy" className="font-medium text-sm">
-                  Sort:
-                </label>
-                <select
-                  onChange={(e) => {
-                    setSortBy(e.target.value);
-                    setPage(1);
-                  }}
-                  value={sortBy}
-                  name="sortBy"
-                  id="sortBy"
-                  className="border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-muted placeholder:text-muted bg-background"
-                >
-                  <option value="Recent">Recent</option>
-                  <option value="Oldest">Oldest</option>
-                  <option value="A-Z">A-Z</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <table className="w-full border my-4 rounded">
-            <thead>
-              <tr className="text-left border-b border-border ">
-                <th className="px-6 py-2">Company</th>
-                <th className="px-6 py-2">Role</th>
-                <th className="px-6 py-2">Work Type</th>
-                <th className="px-6 py-2">Location</th>
-                <th className="px-6 py-2">Date Applied</th>
-                <th className="px-6 py-2">Status</th>
-                <th className="px-6 py-2">POC</th>
-              </tr>
-            </thead>
-            <tbody>
-              {applicationList.map(
-                ({
-                  id,
-                  company_name,
-                  role,
-                  work_type,
-                  location,
-                  date_applied,
-                  status,
-                  poc,
-                }) => (
-                  <tr key={id} className="text-left border-b border-border ">
-                    <td className="px-6 py-3">{company_name}</td>
-                    <td className="px-6 py-3">{role}</td>
-                    <td className="px-6 py-3">{work_type}</td>
-                    <td className="px-6 py-3">{location}</td>
-                    <td className="px-6 py-3">{date_applied}</td>
-                    <td className="px-6 py-3">{status}</td>
-                    <td className="px-6 py-3">{poc}</td>
-                  </tr>
-                ),
-              )}
-            </tbody>
-            <tfoot>
-              <tr className="">
-                <td
-                  colSpan={4}
-                  className="text-left px-4 py-2 text-sm text-muted font-medium"
-                >
-                  Showing {from + 1} - {Math.min(to + 1, totalCount)} of{" "}
-                  {totalCount}
-                  applications
-                </td>
-                <td
-                  colSpan={4}
-                  className="text-right px-4 py-2 font-medium space-x-4"
-                >
-                  <button
-                    onClick={() => setPage((prev) => prev - 1)}
-                    className={`${page <= 1 ? "bg-background text-text cursor-not-allowed" : "bg-info text-on-primary cursor-pointer"} border border-border py-1 px-4 rounded-lg  active:scale-98`}
-                    disabled={page <= 1}
-                  >
-                    Previous
-                  </button>
-                  <button className="border border-border py-1 px-4 rounded-lg cursor-pointer active:scale-98">
-                    {page}
-                  </button>
-                  <button
-                    onClick={() => setPage((prev) => prev + 1)}
-                    className={`${page >= totalPages ? "bg-background text-text cursor-not-allowed" : "bg-info text-on-primary cursor-pointer"} border border-border py-1 px-4 rounded-lg  active:scale-98`}
-                    disabled={page >= totalPages}
-                  >
-                    Next
-                  </button>
-                </td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <ApplicationFormDrawer
-          isOpen={openForm}
-          onClose={() => setOpenForm(false)}
-          formData={applicationFormData}
-          onChange={handleFormChange}
-          onSubmit={handleFormSubmit}
-          title="Add Application"
-          submitLabel="Add"
-        />
+          );
+        })}
       </div>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <input
+          type="text"
+          name="searchText"
+          value={searchText}
+          onChange={handleSearchText}
+          placeholder="Search companies or role..."
+          className="w-full sm:w-64 border border-border px-4 py-2.5 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background"
+        />
+        <div className="flex items-center gap-2">
+          <label htmlFor="sortBy" className="font-medium text-sm shrink-0">
+            Sort:
+          </label>
+          <select
+            onChange={(e) => {
+              setSortBy(e.target.value);
+              setPage(1);
+            }}
+            value={sortBy}
+            name="sortBy"
+            id="sortBy"
+            className="flex-1 sm:flex-none border border-border px-4 py-2.5 rounded-lg focus:outline-none focus:border-info text-muted bg-background cursor-pointer"
+          >
+            <option value="Recent">Recent</option>
+            <option value="Oldest">Oldest</option>
+            <option value="A-Z">A-Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    {/* Table: page nahi hilega, table side me scroll hogi */}
+    <div className="overflow-x-auto mt-4">
+      <table className="w-full min-w- border-y border-border">
+        <thead>
+          <tr className="text-left border-b border-border">
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Company</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Role</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Work Type</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Location</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Date Applied</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Status</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">POC</th>
+            <th className="px-4 lg:px-6 py-3 whitespace-nowrap">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {applicationList.length === 0 ? (
+            <tr>
+              <td colSpan={8} className="px-6 py-12 text-center">
+                <p className="font-medium">
+                  {debouncedSearch
+                    ? `No applications match "${debouncedSearch}"`
+                    : `No ${selectedTab} applications yet`}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {debouncedSearch
+                    ? "Try a different company or role name."
+                    : "Applications with this status will appear here."}
+                </p>
+                {debouncedSearch && (
+                  <button
+                    onClick={() => setSearchText("")}
+                    className="mt-4 border border-border px-4 py-2 rounded-lg font-medium cursor-pointer active:scale-98 transition"
+                  >
+                    Clear search
+                  </button>
+                )}
+              </td>
+            </tr>
+          ) : (
+            applicationList.map((application) => (
+              <tr
+                key={application.id}
+                className="text-left border-b border-border"
+              >
+                <td className="px-4 lg:px-6 py-3 font-medium">
+                  {application.company_name}
+                </td>
+                <td className="px-4 lg:px-6 py-3">{application.role}</td>
+                <td className="px-4 lg:px-6 py-3 whitespace-nowrap">
+                  {application.work_type || (
+                    <span className="text-muted">—</span>
+                  )}
+                </td>
+                <td className="px-4 lg:px-6 py-3">
+                  {application.location || (
+                    <span className="text-muted">—</span>
+                  )}
+                </td>
+                <td className="px-4 lg:px-6 py-3 whitespace-nowrap">
+                  {formatDate(application.date_applied)}
+                </td>
+                <td className="px-4 lg:px-6 py-3">
+                  <select
+                    value={application.status}
+                    onChange={(e) =>
+                      handleStatusChange(application.id, e.target.value)
+                    }
+                    className={`border rounded-lg px-3 py-1.5 cursor-pointer font-medium focus:outline-none ${statusStyles[application.status]}`}
+                  >
+                    <option value="Applied">Applied</option>
+                    <option value="No Response">No Response</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </td>
+                <td className="px-4 lg:px-6 py-3">
+                  <p>
+                    {application.poc || <span className="text-muted">—</span>}
+                  </p>
+                  <small className="text-muted">{application.poc_details}</small>
+                </td>
+                <td className="px-4 lg:px-6 py-3">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleEdit(application)}
+                      className="border border-border w-10 h-10 shrink-0 rounded-full flex items-center justify-center cursor-pointer hover:bg-info hover:text-on-primary active:scale-98"
+                    >
+                      <Pencil size={16} />
+                    </button>
+                    <button
+                      onClick={() => setApplicationToDelete(application)}
+                      className="border border-border w-10 h-10 shrink-0 rounded-full flex items-center justify-center cursor-pointer hover:bg-danger/20 text-danger active:scale-98"
+                    >
+                      <Trash size={16} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td
+              colSpan={4}
+              className="text-left px-4 lg:px-6 py-3 text-sm text-muted font-medium whitespace-nowrap"
+            >
+              {totalCount === 0
+                ? "Showing 0 applications"
+                : `Showing ${from + 1} - ${Math.min(to + 1, totalCount)} of ${totalCount} applications`}
+            </td>
+            <td colSpan={4} className="text-right px-4 lg:px-6 py-3 font-medium">
+              <div className="flex items-center justify-end gap-2 sm:gap-4">
+                <button
+                  onClick={() => setPage((prev) => prev - 1)}
+                  className={`${
+                    page <= 1
+                      ? "bg-background text-text cursor-not-allowed"
+                      : "bg-info text-on-primary cursor-pointer"
+                  } border border-border py-1 px-3 sm:px-4 rounded-lg active:scale-98`}
+                  disabled={page <= 1}
+                >
+                  Previous
+                </button>
+                <button className="border border-border py-1 px-3 sm:px-4 rounded-lg cursor-pointer active:scale-98">
+                  {page}
+                </button>
+                <button
+                  onClick={() => setPage((prev) => prev + 1)}
+                  className={`${
+                    page >= totalPages
+                      ? "bg-background text-text cursor-not-allowed"
+                      : "bg-info text-on-primary cursor-pointer"
+                  } border border-border py-1 px-3 sm:px-4 rounded-lg active:scale-98`}
+                  disabled={page >= totalPages}
+                >
+                  Next
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <ApplicationFormDrawer
+    isOpen={openForm}
+    onClose={handleCloseForm}
+    formData={applicationFormData}
+    onChange={handleFormChange}
+    onSubmit={handleFormSubmit}
+    title={editingId ? "Edit Application" : "Add Application"}
+    submitLabel={editingId ? "Save" : "Add"}
+  />
+
+  {applicationToDelete && (
+    <ConfirmModal
+      title="Delete application?"
+      description={`Are you sure you want to delete your ${applicationToDelete.company_name} application?`}
+      confirmLabel="Delete"
+      onCancel={() => setApplicationToDelete(null)}
+      onConfirm={handleDelete}
+    />
+  )}
+</div>
     </>
   );
 };
