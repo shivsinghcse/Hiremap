@@ -30,7 +30,7 @@ const Footer = () => {
       <div className="mx-auto w-full max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-3">
         
         <div className="flex flex-col justify-start gap-6">
-            <Link to={'/'} className="flex items-center gap-2">
+            <Link to={'/'} className="flex items-center gap-2 select-none">
                 <img src="/favicon/favicon.svg" alt="hiremap logo" className="w-8 md:w-12 h-8 md:h-12 shadow-lg"/>
                 <p className="text-3xl md:text-5xl font-bold">Hire<span className="text-info">map</span></p>
             </Link>
@@ -52,7 +52,7 @@ const Footer = () => {
 
         <div className="flex flex-col gap-6 justify-start">
             <h3 className="text-2xl font-semibold">Product</h3>
-            <ul className="space-y-3 text-muted">
+            <ul className="space-y-3 text-muted select-none">
                 <li><Link to={'/companies'} className="hover:text-info transition">Companies</Link></li>
                 <li><Link to={'/application-tracker'} className="hover:text-info transition">Application Tracker</Link></li>
                 <li><Link to={'/resume-reviewer'} className="hover:text-info transition">AI Resume Reviewer</Link></li>
@@ -63,7 +63,7 @@ const Footer = () => {
 
         <div className="flex flex-col gap-6 justify-start">
             <h3 className="text-2xl font-semibold">Company</h3>
-            <ul className="space-y-3 text-muted">
+            <ul className="space-y-3 text-muted select-none">
                 <li><Link to={'/#features'} className="hover:text-info transition">Features </Link></li>
                 <li><Link to={'/#about'} className="hover:text-info transition">About </Link></li>
                 <li><Link to={'/#contact'} className="hover:text-info transition">Contact </Link></li>
@@ -77,7 +77,7 @@ const Footer = () => {
       <div className="max-w-7xl px-4 py-6 mx-auto">
         <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
             <p className="text-xs md:text-sm">&copy; {new Date().getFullYear()} <span className="text-text font-medium">Hiremap</span>. All rights reserved.</p>
-            <ul className="flex items-center gap-4 text-xs md:text-sm">
+            <ul className="flex items-center gap-4 text-xs md:text-sm select-none">
             <li>
                 <Link to={"/privacy-policy"}>Privacy Policy</Link>
             </li>

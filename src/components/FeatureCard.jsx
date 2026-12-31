@@ -12,7 +12,7 @@ const FeatureCard = ({info}) => {
             </div>
             <h3 className="text-lg font-semibold text-text max-w-xl">{title}</h3>
             <p className="text-muted">{description}</p>
-            <Link to={path} className="flex items-center gap-2 text-info mt-auto pt-2">Learn more <MoveRight/></Link>
+            <Link to={path} className="flex items-center gap-2 text-info mt-auto pt-2 select-none">Learn more <MoveRight/></Link>
         </div>
     )
 }

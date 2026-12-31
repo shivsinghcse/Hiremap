@@ -52,7 +52,7 @@ const CompanyCard = ({
   return (
     <Link
       to={`/companies/${slug}`}
-      className="p-4 border border-border shadow-md rounded-lg h-full w-full space-y-2 select-none bg-background"
+      className="p-4 border border-border shadow-md rounded-lg h-full w-full space-y-2 bg-background"
     >
       <div className="flex justify-between items-start">
         <img

@@ -1,5 +1,5 @@
 const CompanyCardShimmer = ({animation=true}) => {
-  console.log(animation)
+
   return (
     <div
       aria-hidden="true"

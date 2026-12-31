@@ -3,21 +3,24 @@ import { Link } from "react-router";
 
 const Hero = () => {
   return (
-    <main className="flex flex-col bg-background  items-center relative overflow-hidden">
+    <div className="flex flex-col bg-background items-center relative overflow-hidden min-h-dvh justify-center">
       {/* faint map grid, fading out toward the edges */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-50 mask-[radial-gradient(ellipse_at_center,black,transparent_70%)]"
         style={{
           backgroundImage:
-            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
+            "linear-gradient(var(--accent) 1px, transparent 1px), linear-gradient(90deg, var(--accent) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }}
       />
 
       <div className="relative z-10 flex flex-col items-center">
         <div className=" border border-border px-6 py-2 md:py-4 shadow-md md:shadow-lg rounded-full bg-background flex justify-center items-center gap-2 mb-12 md:mb-16 mt-4 md:mt-8 ">
-          <div className="md:w-4 w-2 md:h-4 h-2 rounded-full bg-info"></div>
+          <span class="relative flex size-3">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-info opacity-75"></span>
+            <span class="relative inline-flex size-3 rounded-full bg-info"></span>
+          </span>
           <h1 className="font-semibold text-xs md:text-lg">5000+ Companies</h1>
           <div className="w-2 h-2 rounded-full bg-gray-600 "></div>
           <p className="text-xs md:text-lg">Curated & Updated Weekly</p>
@@ -44,13 +47,13 @@ const Hero = () => {
         <div className="flex flex-col md:flex-row gap-4 mb-12">
           <Link
             to={"/companies"}
-            className="flex justify-center items-center gap-2 border py-2 px-6 rounded-lg bg-info text-on-primary font-semibold"
+            className="flex justify-center items-center gap-2 border py-2 px-6 rounded-lg bg-info text-on-primary font-semibold select-none"
           >
             Explore Companies <MoveRight />
           </Link>
           <Link
             to={"/#features"}
-            className="flex justify-center items-center gap-2 border py-2 px-6 rounded-lg font-semibold bg-background"
+            className="flex justify-center items-center gap-2 border py-2 px-6 rounded-lg font-semibold bg-background select-none"
           >
             <Play /> See How Hiremap works
           </Link>
@@ -60,7 +63,7 @@ const Hero = () => {
           <Flame className="text-info" />
           <Users />
           <h1 className="text-xs md:text-lg text-muted font-medium ">
-            <span className="font-bold text-xs md:text-lg">250</span> job
+            <span className="font-bold text-xs md:text-lg">Many</span> job
             seekers exploring{" "}
             <span className="font-bold text-xs md:text-lg">
               5,000+ companies
@@ -69,7 +72,7 @@ const Hero = () => {
           </h1>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

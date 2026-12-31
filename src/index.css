@@ -60,6 +60,7 @@ html {
 
 body{
     margin: 0;
+    padding: 0;
     background: var(--background);
     color: var(--text);
     transition: background-color 0.2s, color 0.2s;
