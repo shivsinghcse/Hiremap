@@ -36,7 +36,7 @@ const Features = () => {
 
 
     return (
-        <section id="features" className="scroll-mt-4 mx-auto w-full max-w-7xl flex flex-col items-center px-4 py-16">
+        <section id="features" className="scroll-mt-4 mx-auto bg-surface w-full flex flex-col items-center px-4 pt-12 pb-24 min-h-dvh justify-center">
             <div className=" border border-border px-6 py-2 md:py-2 w-fit shadow-md md:shadow-lg rounded-full bg-background flex justify-center items-center gap-2 mb-8 md:mb-12 mt-4 md:mt-8 ">
                 <Sparkles size={12}/>
                 <p className="text-xs md:text-sm">Features</p>

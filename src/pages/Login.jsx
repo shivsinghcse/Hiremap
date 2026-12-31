@@ -47,8 +47,8 @@ const Login = ({session}) => {
   if(session) return <Navigate to='/' replace/>
 
   return (
-    <div className="bg-background min-h-[85vh] px-2 md:px-4 py-12 w-full flex justify-center items-center">
-      <div className="bg-surface px-4 md:px-6 py-12 w-full max-w-2xl rounded-lg shadow-lg border border-border flex flex-col justify-center items-center gap-6">
+    <div className="bg-background  flex-1 px-2 md:px-4 py-12 w-full flex justify-center items-center">
+      <div className="bg-background px-4 md:px-6 py-12 w-full max-w-2xl rounded-lg shadow-lg border border-border flex flex-col justify-center items-center gap-6">
         <div className="flex flex-col justify-center items-center gap-3 md:gap-4">
           <Link to={"/"} className="flex items-center gap-2">
             <img
@@ -86,7 +86,7 @@ const Login = ({session}) => {
               placeholder="alex@example.com"
               autoComplete="email"
               required
-              className="border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background"
+              className="focus:ring-1 focus:ring-info/50 border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background"
               onChange={handleInputChange}
             />
           </div>
@@ -103,7 +103,7 @@ const Login = ({session}) => {
               placeholder="••••••••"
               autoComplete="current-password"
               required
-              className="border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background pr-12"
+              className="focus:ring-1 focus:ring-info/50 border border-border w-full px-4 py-3 rounded-lg focus:outline-none focus:border-info text-text placeholder:text-muted bg-background pr-12"
               onChange={handleInputChange}
             />
             <button
@@ -114,6 +114,7 @@ const Login = ({session}) => {
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
+            <button type="button" className="text-info text-right cursor-pointer">Forget Password?</button>
           </div>
 
           {loading ? (

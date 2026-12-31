@@ -45,7 +45,7 @@ const Favourites = ({ session }) => {
     const fetchaddToFavouriteList = async () => {
       if (!session) {
         setSavedSlugs([]);
-        setLoading(false);
+        // setLoading(false);
         return;
       }
 
@@ -129,7 +129,7 @@ const Favourites = ({ session }) => {
             </h1>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-2 md:gap-6">
+          <div className="flex flex-col md:flex-row gap-2 md:gap-6 select-none">
             <div className="flex items-center justify-center gap-1 md:gap-2 border border-border px-3 md:px-5 py-1 md:py-2 rounded-lg text-base font-medium whitespace-nowrap">
               <Heart color="red" fill="red" size={14} />
               <span className="text-xs md:text-base text-text font-medium md:font-semibold">

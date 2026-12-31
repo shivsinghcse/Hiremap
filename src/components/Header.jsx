@@ -60,7 +60,7 @@ const Header = ({session}) => {
   }
 
   return (
-    <header className="sticky top-0  bg-background z-50 border-b border-border">
+    <header className="sticky top-0  bg-background z-50 border-b border-border select-none">
 
         <nav className="hidden lg:flex justify-around items-center shadow-lg py-4">
             <div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import CompanyCard from "../components/CompanyCard";
-import CompaniesShimmer from "./CompaniesShimmer";
+import CompaniesShimmer from "../components/CompaniesShimmer";
 import ErrorPage from "./ErrorPage";
 import SearchCompanies from "../components/SearchCompanies";
 import { supabase } from "../lib/supabaseClient";
