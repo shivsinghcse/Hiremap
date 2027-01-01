@@ -1,12 +1,38 @@
-<!doctype html >
-<html lang="en" class="motion-safe:scroll-smooth" data-theme="dark">
+<!doctype html>
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hiremap</title>
+    <script>
+      const savedThemeValue = localStorage.getItem("theme");
+      let savedTheme;
+      if (savedThemeValue === "dark") {
+        savedTheme = "dark";
+      } else if (savedThemeValue === "light") {
+        savedTheme = "light";
+      } else {
+        savedTheme = null;
+      }
+
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
+
+      document.documentElement.setAttribute(
+        "data-theme",
+        savedTheme || systemTheme,
+      );
+    </script>
   </head>
   <body>
     <div id="root"></div>
