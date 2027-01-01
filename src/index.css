@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
 @theme inline {
@@ -21,47 +21,64 @@
 }
 
 :root {
-    color-scheme: light;
-    --background: #ffffff;
-    --surface: #f8f9fb;
-    --surface-raised: #ffffff;
-    --border: #e3e6ec;
-    --text: #151822;
-    --text-muted: #5b6275;
-    --primary: #4f46E5;
-    --on-primary: #ffffff;
-    --accent: #0ea5a4;
-    --success: #16a34a;
-    --warning: #d97706;
-    --danger: #dc2626;
-    --info: #2563EB;
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f8f9fb;
+  --surface-raised: #ffffff;
+  --border: #e3e6ec;
+  --text: #151822;
+  --text-muted: #5b6275;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --accent: #0ea5a4;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
 }
 
 [data-theme="dark"] {
-    color-scheme: dark;
-    --background: #0F1117;
-    --surface: #171A23;
-    --surface-raised: #1F2330;
-    --border: #2A2F3D;
-    --text: #ECEEF4;
-    --text-muted: #9AA1B5;
-    --primary: #8B93F8;
-    --on-primary: #0F1117;
-    --accent: #2DD4BF;
-    --success: #4ADE80;
-    --warning: #FBBF24;
-    --danger: #F87171;
-    --info: #60A5FA;
+  color-scheme: dark;
+  --background: #0f1117;
+  --surface: #171a23;
+  --surface-raised: #1f2330;
+  --border: #2a2f3d;
+  --text: #eceef4;
+  --text-muted: #9aa1b5;
+  --primary: #8b93f8;
+  --on-primary: #0f1117;
+  --accent: #2dd4bf;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
 }
 
-html {
-  scrollbar-gutter: stable;
-}
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
 
-body{
+  body {
     margin: 0;
-    padding: 0;
-    background: var(--background);
+    background-color: var(--background);
     color: var(--text);
-    transition: background-color 0.2s, color 0.2s;
+    font-family: var(--font-sans);
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms;
+    }
+  }
 }

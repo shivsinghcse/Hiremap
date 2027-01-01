@@ -3,6 +3,7 @@ import { Heart, LogOut, Menu, User } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import toast from "react-hot-toast";
+import ToggleTheme from "./ToggleTheme";
 const navLinks = [
   {
     id: 101,
@@ -41,7 +42,7 @@ const navLinks = [
   },
 ];
 
-const Header = ({session}) => {
+const Header = ({session, theme, handleToggleTheme}) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isProfileCardOpen, setIsProfileCardOpen] = useState(false)
   const navigate = useNavigate()
@@ -91,6 +92,7 @@ const Header = ({session}) => {
             </ul>
 
             <div className=" flex items-center justify-center gap-6">
+                <ToggleTheme theme={theme} handleToggleTheme={handleToggleTheme}/>
                 <Link to="/add-to-favourite" className="text-info transition active:scale-95">
                     <Heart />
                 </Link>
