@@ -5,7 +5,7 @@ import Contact from "../components/Contact"
 
 const Home = () => {
     return (
-        <div className='md:w-[75%] mx-auto py-2 bg-background'>
+        <div className=''>
             <Hero />
             <Features />
             <About />
