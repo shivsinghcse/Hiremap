@@ -18,27 +18,11 @@ import { useEffect, useState } from "react";
 import ApplicationTracker from "./pages/ApplicationTracker";
 import Careers from "./pages/Careers";
 
-function getUsersDefaultTheme() {
-  const savedThemeValue = localStorage.getItem("theme");
-  let savedTheme;
-  if (savedThemeValue === "dark") {
-    savedTheme = "dark";
-  } else if (savedThemeValue === "light") {
-    savedTheme = "light";
-  } else {
-    savedTheme = null;
-  }
 
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-
-  return savedTheme || systemTheme;
-}
 
 const App = () => {
   const [session, setSession] = useState(null);
-  const [theme, setTheme] = useState(getUsersDefaultTheme);
+  
 
   useEffect(() => {
     const getSession = async () => {
@@ -58,20 +42,13 @@ const App = () => {
 
   // console.log(session?.user?.user_metadata?.userName);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const handleToggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+  
 
   return (
     <>
       <Toaster position="top-center" />
       <Routes>
-        <Route element={<Layout session={session} theme={theme} handleToggleTheme={handleToggleTheme} />}>
+        <Route element={<Layout session={session} />}>
           <Route index element={<Home />} />
           <Route path="/companies" element={<Companies session={session} />} />
           <Route

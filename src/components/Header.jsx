@@ -42,7 +42,7 @@ const navLinks = [
   },
 ];
 
-const Header = ({ session, theme, handleToggleTheme }) => {
+const Header = ({ session }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isProfileCardOpen, setIsProfileCardOpen] = useState(false);
   const navigate = useNavigate();
@@ -92,7 +92,7 @@ const Header = ({ session, theme, handleToggleTheme }) => {
         </ul>
 
         <div className=" flex items-center justify-center gap-4">
-          <ToggleTheme theme={theme} handleToggleTheme={handleToggleTheme} />
+          <ToggleTheme />
           <Link
             to="/add-to-favourite"
             className="text-info transition active:scale-95"
@@ -162,7 +162,7 @@ const Header = ({ session, theme, handleToggleTheme }) => {
         </div>
 
         <div className="flex items-center gap-5">
-          <ToggleTheme theme={theme} handleToggleTheme={handleToggleTheme} />
+          <ToggleTheme />
           {session && (
             <>
               <button
